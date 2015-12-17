@@ -12,11 +12,11 @@ Declarer le module dans votre server.js : `var express = require('express');`
 
 Plusieur façon de l'utiliser dans votre code, pour moi se sera : 
 > var server= express();
-> * Méthode GET
+* Méthode GET
 > server.get('/', function(request, response) {..}
-> * Méthode POST
+* Méthode POST
 > server.post('/postdata', function(request, response) {..}
-> * Autre méthode
+* Autre méthode
 > server.use(function(request, response, next){..}
 
 
@@ -26,10 +26,14 @@ Plusieur façon de l'utiliser dans votre code, pour moi se sera :
 ### RequestHandler.js
 
 Ce fichier contient toutes les fonctions exécutées suivant la requête http. 
-> * function start(request, response){..} : //vous renverra un formulaire html. Une fois cliqué sur envoyé, une méthode POST via /postdata permettra au server récupérera les valeurs des champs et de les afficher.
-> * function postdata(request, response){..} : //permet de récupérer les valeurs envoyées via une méthode html POST
-> * function getdata(request, response){..} : //permet au serveur de récupérer une valeur(:value) passé en paramètre et de l'afficher.
-> * function getPackageJSON(request, response){..} : //permet de récupérer et afficher le fichier package.json
+* Vous renverra un formulaire html. Une fois cliqué sur envoyé, une méthode POST via /postdata permettra au server récupérera les valeurs des champs et de les afficher.
+>function start(request, response){..}
+* Permet de récupérer les valeurs envoyées via une méthode html POST
+>function postdata(request, response){..}
+* Permet au serveur de récupérer une valeur(:value) passé en paramètre et de l'afficher via la méthode html GET.
+>function getdata(request, response){..}
+* Permet de récupérer et afficher le fichier package.json
+> function getPackageJSON(request, response){..}
 
 Fonction exporter permettant d'être directement utiliser dans server.js : 
 > exports.erreur = erreur;
@@ -64,13 +68,13 @@ Une seule fonction exporté : `exports.route = route;` permettant d'appeler dire
 Code de la fonction de routage : 
 
 > function route(handle, pathname, request, response) {
->         console.log("{ URL : " + pathname + " } ");
->       if (typeof handle[pathname] === 'function') {
->         handle[pathname](request, response);
->       }else {
->         handle["erreur"](request, response);
->       }
-> }
+>       console.log("{ URL : " + pathname + " } ");
+>        if (typeof handle[pathname] === 'function') {
+>           handle[pathname](request, response);
+>         }else {
+>           handle["erreur"](request, response);
+>         }
+>}
 
 `if (typeof handle[pathname] === 'function')` permet de verifier que la demande http correspond bien a une fonction définie dans votre handler.
 
