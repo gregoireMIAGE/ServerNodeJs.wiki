@@ -86,14 +86,14 @@ Utilisation :
 Importer le router dans votre server.js : `var router = require("./modules/routeur");`
 
 Dans votre fonction server.get, appler router.route(..) exemple : 
-
-/*server.get('/', function(request, response) {
+//
+server.get('/', function(request, response) {
     var pathname = getUrl(request);
 
     //envoie de la requete au route pour traitement
     router.route(handle,pathname,request,response);
 
-});*/
+});
 
 ### Server.js
 
