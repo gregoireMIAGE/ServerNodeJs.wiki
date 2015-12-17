@@ -11,13 +11,13 @@ Importer le module, MAC, LINUX : utilisé npm en ligne de commande `npm install 
 Declarer le module dans votre server.js : `var express = require('express');`
 
 Plusieur façon de l'utiliser dans votre code, pour moi se sera : 
-`var server= express();`
-* Méthode GET
-`server.get('/', function(request, response) {..}`
-* Méthode POST
-`server.post('/postdata', function(request, response) {..}`
-* Autre méthode
-`server.use(function(request, response, next){..}`
+> var server= express();
+> * Méthode GET
+> server.get('/', function(request, response) {..}
+> * Méthode POST
+> server.post('/postdata', function(request, response) {..}
+> * Autre méthode
+> server.use(function(request, response, next){..}
 
 
 
@@ -26,33 +26,33 @@ Plusieur façon de l'utiliser dans votre code, pour moi se sera :
 ### RequestHandler.js
 
 Ce fichier contient toutes les fonctions exécutées suivant la requête http. 
-* `function start(request, response){..}` : vous renverra un formulaire html. Une fois cliqué sur envoyé, une méthode POST via /postdata permettra au server récupérera les valeurs des champs et de les afficher.
-* `function postdata(request, response){..}` : permet de récupérer les valeurs envoyées via une méthode html POST
-* `function getdata(request, response){..}` : permet au serveur de récupérer une valeur(:value) passé en paramètre et de l'afficher.
-* `function getPackageJSON(request, response){..}` : permet de récupérer et afficher le fichier package.json
+> * function start(request, response){..} : //vous renverra un formulaire html. Une fois cliqué sur envoyé, une méthode POST via /postdata permettra au server récupérera les valeurs des champs et de les afficher.
+> * function postdata(request, response){..} : //permet de récupérer les valeurs envoyées via une méthode html POST
+> * function getdata(request, response){..} : //permet au serveur de récupérer une valeur(:value) passé en paramètre et de l'afficher.
+> * function getPackageJSON(request, response){..} : //permet de récupérer et afficher le fichier package.json
 
 Fonction exporter permettant d'être directement utiliser dans server.js : 
-`exports.erreur = erreur;
-exports.start = start;
-exports.racine = racine;
-exports.postdata = postdata;
-exports.getdata = getdata;
-exports.getPackageJSON = getPackageJSON;
-exports.testJSON = testJSON;`
+> exports.erreur = erreur;
+> exports.start = start;
+> exports.racine = racine;
+> exports.postdata = postdata;
+> exports.getdata = getdata;
+> exports.getPackageJSON = getPackageJSON;
+> exports.testJSON = testJSON;
 
 Importer le module RequestHandler
-`var requestHandlers = require("./modules/requestHandlers");`
+> var requestHandlers = require("./modules/requestHandlers");
 
 Declaration d'un handler dans votre server.js
-`var handle = {};
+> var handle = {};
 
-handle["/"] = requestHandlers.racine;
-handle["/start"] = requestHandlers.start;
-handle["/postdata"] = requestHandlers.postdata;
-handle["/:value/getdata"] = requestHandlers.getdata;
-handle["/getpackagejson"] = requestHandlers.getPackageJSON;
-handle["/testjson"] = requestHandlers.testJSON;
-handle["erreur"] = requestHandlers.erreur;`
+> handle["/"] = requestHandlers.racine;
+> handle["/start"] = requestHandlers.start;
+> handle["/postdata"] = requestHandlers.postdata;
+> handle["/:value/getdata"] = requestHandlers.getdata;
+> handle["/getpackagejson"] = requestHandlers.getPackageJSON;
+> handle["/testjson"] = requestHandlers.testJSON;
+> handle["erreur"] = requestHandlers.erreur;
 
 
 ### Router.js
@@ -63,14 +63,14 @@ Une seule fonction exporté : `exports.route = route;` permettant d'appeler dire
 
 Code de la fonction de routage : 
 
-`function route(handle, pathname, request, response) {
-        console.log("{ URL : " + pathname + " } ");
-      if (typeof handle[pathname] === 'function') {
-        handle[pathname](request, response);
-      }else {
-        handle["erreur"](request, response);
-      }
-}`
+> function route(handle, pathname, request, response) {
+>         console.log("{ URL : " + pathname + " } ");
+>       if (typeof handle[pathname] === 'function') {
+>         handle[pathname](request, response);
+>       }else {
+>         handle["erreur"](request, response);
+>       }
+> }
 
 `if (typeof handle[pathname] === 'function')` permet de verifier que la demande http correspond bien a une fonction définie dans votre handler.
 
@@ -89,33 +89,33 @@ Dans votre fonction server.get, appler router.route(..) exemple :
 
 > server.get('/', function(request, response) {
 >     var pathname = getUrl(request);
-
->     //envoie de la requete au route pour traitement
+>
 >     router.route(handle,pathname,request,response);
-
+>
 > });
 
 ### Server.js
 
 Contient le code principale de votre serveur nodejs. Initialiser l'écoute : 
 exemple d'utilisation
-`var server_port = 8080
-var server_ip_address = '127.0.0.1'
-
-server.listen(server_port, server_ip_address);
-console.log("Listening on " + server_ip_address + ", server_port " + server_port);`
+> `var server_port = 8080
+> var server_ip_address = '127.0.0.1'
+>
+> server.listen(server_port, server_ip_address);
+> console.log("Listening on " + server_ip_address + ", server_port " + server_port);`
 
 Pour un déploiement sur le cloud OpenShift : 
-`var server_port = process.env.OPENSHIFT_NODEJS_PORT || 8080
-var server_ip_address = process.env.OPENSHIFT_NODEJS_IP || '127.0.0.1'
-server.listen(server_port, server_ip_address);
-console.log("Listening on " + server_ip_address + ", server_port " + server_port);`
+> var server_port = process.env.OPENSHIFT_NODEJS_PORT || 8080
+> var server_ip_address = process.env.OPENSHIFT_NODEJS_IP || '127.0.0.1
+>
+> server.listen(server_port, server_ip_address);
+> console.log("Listening on " + server_ip_address + ", server_port " + server_port);
 
 Pour un déploiement sur le cloud Hekoru : 
-`var server_port = process.env.PORT || 5000;
+> var server_port = process.env.PORT || 5000;
 
-server.listen(server_port);
-console.log("Demarage du serveur sur le port "+server_port);`
+> server.listen(server_port);
+> console.log("Demarage du serveur sur le port "+server_port);
 
 
 
