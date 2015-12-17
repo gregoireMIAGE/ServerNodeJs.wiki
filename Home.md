@@ -26,7 +26,7 @@ Plusieur façon de l'utiliser dans votre code, pour moi se sera :
 ### RequestHandler.js
 
 Ce fichier contient toutes les fonctions exécutées suivant la requête http. 
-* Vous renverra un formulaire html. Une fois cliqué sur envoyé, une méthode POST via /postdata permettra au server récupérera les valeurs des champs et de les afficher.
+* Vous renverra un formulaire html. Une fois cliqué sur envoyé, une méthode POST via '/postdata' permettra au serveur récupérer les valeurs des champs et de les afficher.
 >function start(request, response){..}
 * Permet de récupérer les valeurs envoyées via une méthode html POST
 >function postdata(request, response){..}
@@ -49,7 +49,7 @@ Importer le module RequestHandler
 
 Declaration d'un handler dans votre server.js
 > var handle = {};
-
+>
 > handle["/"] = requestHandlers.racine;
 > handle["/start"] = requestHandlers.start;
 > handle["/postdata"] = requestHandlers.postdata;
