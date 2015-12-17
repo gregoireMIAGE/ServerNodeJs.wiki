@@ -12,11 +12,11 @@ Declarer le module dans votre server.js : `var express = require('express');`
 
 Plusieur façon de l'utiliser dans votre code, pour moi se sera : 
 `var server= express();`
-methode GET
+* Méthode GET
 `server.get('/', function(request, response) {..}`
-methode POST
+* Méthode POST
 `server.post('/postdata', function(request, response) {..}`
-autre methode
+* Autre méthode
 `server.use(function(request, response, next){..}`
 
 
@@ -32,13 +32,13 @@ Ce fichier contient toutes les fonctions exécutées suivant la requête http.
 * `function getPackageJSON(request, response){..}` : permet de récupérer et afficher le fichier package.json
 
 Fonction exporter permettant d'être directement utiliser dans server.js : 
-* exports.erreur = erreur;
-* exports.start = start;
-* exports.racine = racine;
-* exports.postdata = postdata;
-* exports.getdata = getdata;
-* exports.getPackageJSON = getPackageJSON;
-* exports.testJSON = testJSON;
+`exports.erreur = erreur;
+exports.start = start;
+exports.racine = racine;
+exports.postdata = postdata;
+exports.getdata = getdata;
+exports.getPackageJSON = getPackageJSON;
+exports.testJSON = testJSON;`
 
 Importer le module RequestHandler
 `var requestHandlers = require("./modules/requestHandlers");`
@@ -87,13 +87,13 @@ Importer le router dans votre server.js : `var router = require("./modules/route
 
 Dans votre fonction server.get, appler router.route(..) exemple : 
 
-`server.get('/', function(request, response) {
+/*server.get('/', function(request, response) {
     var pathname = getUrl(request);
 
     //envoie de la requete au route pour traitement
     router.route(handle,pathname,request,response);
 
-});`
+});*/
 
 ### Server.js
 
